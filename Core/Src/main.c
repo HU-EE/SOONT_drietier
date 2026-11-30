@@ -12,7 +12,6 @@
 
 #include "main.h"
 #include "stm32_ub_vga_screen.h"
-#include <math.h>
 
 
 int main(void)
@@ -23,13 +22,8 @@ int main(void)
 
 	UB_VGA_FillScreen(VGA_COL_WHITE);
 
-	for (int i=0; i < 140; i++){
-		for (int j=0; j < 100; j++){
-			UB_VGA_SetPixel((i*2)+1, (j*2)+1, VGA_COL_RED);
-		}
-
-	}
-
+	UB_VGA_DrawLine(200, 300, 10, 25, VGA_COL_CYAN);
+	UB_VGA_DrawLine(20, 73, 110, 305, VGA_COL_CYAN);
   while(1)
   {
 
