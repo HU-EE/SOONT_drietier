@@ -193,7 +193,7 @@ void draw_line_high(int x0, int y0, int x1, int y1, uint8_t color)
     }
 }
 
-void draw_line(int x0, int y0, int x1, int y1, uint8_t color)
+void UB_VGA_DrawLine(int x0, int y0, int x1, int y1, uint8_t color)
 {
     if (abs(y1 - y0) < abs(x1 - x0))
     {
