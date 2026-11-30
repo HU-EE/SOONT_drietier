@@ -95,6 +95,118 @@ void UB_VGA_SetPixel(uint16_t xp, uint16_t yp, uint8_t color)
   VGA_RAM1[(yp*(VGA_DISPLAY_X+1))+xp]=color;
 }
 
+/**
+ * @brief Function which returns the lowest of 2 integers
+ *
+ * This function returns the lowest of the 2 given integers, similar to
+ *
+ * @author Fabian Meijneken
+ * @param val1 First value
+ * @param val2 Second value
+ */
+int min_int(int val1, int val2)
+{
+	if (val1 <= val2)
+	{
+		return val1;
+	}
+	else
+	{
+		return val2;
+	}
+}
+
+/**
+ * @brief Function to draw a line on the VGA screen
+ *
+ * This function draws a line from (x1, y1) to (x2, y2), and is dependent on UB_VGA_SetPixel
+ *
+ * @author Fabian Meijneken
+ * @param x1 X position of point 1
+ * @param y1 Y position of point 1
+ * @param x2 X position of point 2`
+ * @param y2 Y position of point 2
+ */
+void draw_line_low(int x0, int y0, int x1, int y1, uint8_t color)
+{
+    // Calculate dx and dy
+    int dx = x1 - x0;
+    int dy = y1 - y0;
+
+    int yi = 1;
+
+    if (dy < 0)
+    {
+    		yi = -1;
+    		dy = -dy;
+    }
+
+    int d = (2 * dy) - dx;
+    int y = y0;
+
+
+    for (int i = x0; i < (x1 + 1); i++)
+    {
+    		UB_VGA_SetPixel(i, y, color);
+    		if (d > 0)
+		{
+			y = y + yi;
+			d = d + (2 * (dy - dx));
+		}
+    		else
+    		{
+    			d = d + 2*dy;
+    		}
+    }
+}
+
+void draw_line_high(int x0, int y0, int x1, int y1, uint8_t color)
+{
+    // Calculate dx and dy
+    int dx = x1 - x0;
+    int dy = y1 - y0;
+
+    int xi = 1;
+
+    if (dx < 0)
+    {
+    		xi = -1;
+    		dx = -dx;
+    }
+
+    int d = (2 * dx) - dy;
+    int x = x0;
+
+
+    for (int i = y0; i < (y1 + 1); i++)
+    {
+    		UB_VGA_SetPixel(x, i, color);
+    		if (d > 0)
+		{
+			x = x + xi;
+			d = d + (2 * (dx - dy));
+		}
+    		else
+    		{
+    			d = d + 2*dx;
+    		}
+    }
+}
+
+void UB_VGA_DrawLine(int x0, int y0, int x1, int y1, uint8_t color)
+{
+    if (abs(y1 - y0) < abs(x1 - x0))
+    {
+    		if (x0 > x1) 	{draw_line_low(x1, y1, x0, y0, color);}
+    		else 			{draw_line_low(x0, y0, x1, y1, color);}
+    }
+    else
+    {
+    		if (y0 > y1) 	{draw_line_high(x1, y1, x0, y0, color);}
+		else 			{draw_line_high(x0, y0, x1, y1, color);}
+    }
+}
+
 
 //--------------------------------------------------------------
 // interne Funktionen

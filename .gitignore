@@ -7,8 +7,8 @@
 # STM32 .settings folder
 .settings/
 
-#Debug
-/Debug/*
+# .launch files
+*.launch
 
 # Prerequisites
 *.d
@@ -65,3 +65,4 @@ dkms.conf
 
 # debug information files
 *.dwo
+/Debug/

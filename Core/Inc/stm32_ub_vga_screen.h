@@ -16,6 +16,7 @@
 #include "stm32f4xx_tim.h"
 #include "misc.h"
 #include "stm32f4xx_dma.h"
+#include "stdlib.h"				// Used for abs() function
 
 
 
@@ -133,6 +134,11 @@ extern uint8_t VGA_RAM1[(VGA_DISPLAY_X+1)*VGA_DISPLAY_Y];
 void UB_VGA_Screen_Init(void);
 void UB_VGA_FillScreen(uint8_t color);
 void UB_VGA_SetPixel(uint16_t xp, uint16_t yp, uint8_t color);
+int min_int(int val1, int val2);
+void draw_line_low(int x0, int y0, int x1, int y1, uint8_t color);
+void draw_line_high(int x0, int y0, int x1, int y1, uint8_t color);
+void UB_VGA_DrawLine(int x0, int y0, int x1, int y1, uint8_t color);
+
 
 //--------------------------------------------------------------
 #endif // __STM32F4_UB_VGA_SCREEN_H
