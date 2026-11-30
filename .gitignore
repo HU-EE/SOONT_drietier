@@ -7,6 +7,9 @@
 # STM32 .settings folder
 .settings/
 
+# .launch files
+*.launch
+
 # Prerequisites
 *.d
 
