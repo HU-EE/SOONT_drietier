@@ -127,22 +127,86 @@ int min_int(int val1, int val2)
  * @param x2 X position of point 2`
  * @param y2 Y position of point 2
  */
-void UB_VGA_DrawLine(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2, uint8_t color)
+void draw_line_low(int x0, int y0, int x1, int y1, uint8_t color)
 {
-	// Check for invalid arguments
-	x1 = min_int(x1, VGA_DISPLAY_X);
-	x2 = min_int(x2, VGA_DISPLAY_X);
-	y1 = min_int(y1, VGA_DISPLAY_Y);
-	y2 = min_int(y2, VGA_DISPLAY_Y);
+    // Calculate dx and dy
+    int dx = x1 - x0;
+    int dy = y1 - y0;
 
-	int dx = x2 - x1;
-	int dy = y2 - y1;
-	float slope = dy / dx;
-	for (int i = 0; i < dx; i++) {
-		UB_VGA_SetPixel(x1+i, y1 + (i * slope), color);
-	}
+    int yi = 1;
 
+    if (dy < 0)
+    {
+    		yi = -1;
+    		dy = -dy;
+    }
+
+    int d = (2 * dy) - dx;
+    int y = y0;
+
+
+    for (int i = x0; i < (x1 + 1); i++)
+    {
+    		UB_VGA_SetPixel(i, y, color);
+    		if (d > 0)
+		{
+			y = y + yi;
+			d = d + (2 * (dy - dx));
+		}
+    		else
+    		{
+    			d = d + 2*dy;
+    		}
+    }
 }
+
+void draw_line_high(int x0, int y0, int x1, int y1, uint8_t color)
+{
+    // Calculate dx and dy
+    int dx = x1 - x0;
+    int dy = y1 - y0;
+
+    int xi = 1;
+
+    if (dx < 0)
+    {
+    		xi = -1;
+    		dx = -dx;
+    }
+
+    int d = (2 * dx) - dy;
+    int x = x0;
+
+
+    for (int i = y0; i < (y1 + 1); i++)
+    {
+    		UB_VGA_SetPixel(x, i, color);
+    		if (d > 0)
+		{
+			x = x + xi;
+			d = d + (2 * (dx - dy));
+		}
+    		else
+    		{
+    			d = d + 2*dx;
+    		}
+    }
+}
+
+void draw_line(int x0, int y0, int x1, int y1, uint8_t color)
+{
+    if (abs(y1 - y0) < abs(x1 - x0))
+    {
+    		if (x0 > x1) 	{draw_line_low(x1, y1, x0, y0, color);}
+    		else 			{draw_line_low(x0, y0, x1, y1, color);}
+    }
+    else
+    {
+    		if (y0 > y1) 	{draw_line_high(x1, y1, x0, y0, color);}
+		else 			{draw_line_high(x0, y0, x1, y1, color);}
+    }
+}
+
 
 //--------------------------------------------------------------
 // interne Funktionen
