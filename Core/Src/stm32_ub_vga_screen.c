@@ -207,6 +207,33 @@ void UB_VGA_DrawLine(int x0, int y0, int x1, int y1, uint8_t color)
     }
 }
 
+void UB_VGA_DrawCircle(int x_center, int y_center, int radius, uint8_t color)
+{
+	int t1 = radius / 16;
+	int t2 = 0;
+	int x = radius;
+	int y= 0;
+	while (x >= y)
+	{
+		UB_VGA_SetPixel(x_center + x, y_center + y, color);
+		UB_VGA_SetPixel(x_center - x, y_center + y, color);
+		UB_VGA_SetPixel(x_center + x, y_center - y, color);
+		UB_VGA_SetPixel(x_center - x, y_center - y, color);
+		UB_VGA_SetPixel(x_center + y, y_center + x, color);
+		UB_VGA_SetPixel(x_center - y, y_center + x, color);
+		UB_VGA_SetPixel(x_center + y, y_center - x, color);
+		UB_VGA_SetPixel(x_center - y, y_center - x, color);
+
+		y = y + 1;
+		t1 = t1 + y;
+		t2 = t1 - x;
+		if (t2 >= 0)
+		{
+			t1 = t2;
+			x = x-1;
+		}
+	}
+}
 void UB_VGA_DrawRect(int x, int y, int width, int height, uint8_t color)
 {
 	UB_VGA_DrawLine(x, y, x+width, y, color);
