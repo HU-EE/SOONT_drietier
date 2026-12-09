@@ -27,6 +27,8 @@ int main(void)
 	UB_VGA_DrawRect(50, 50, 20, 70, VGA_COL_RED);
 	UB_VGA_DrawRect(75, 70, 160, 30, VGA_COL_GREEN);
 
+	UB_VGA_ClearScreen(); //Scherm naar huidige kleur zetten
+
   while(1)
   {
 

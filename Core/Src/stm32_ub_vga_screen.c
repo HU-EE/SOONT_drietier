@@ -73,7 +73,7 @@ void UB_VGA_Screen_Init(void)
 void UB_VGA_FillScreen(uint8_t color)
 {
   uint16_t xp,yp;
-
+  
   for(yp=0;yp<VGA_DISPLAY_Y;yp++) {
     for(xp=0;xp<VGA_DISPLAY_X;xp++) {
       UB_VGA_SetPixel(xp,yp,color);
@@ -81,6 +81,20 @@ void UB_VGA_FillScreen(uint8_t color)
   }
 }
 
+//--------------------------------------------------------------
+// fill the DMA RAM buffer with one color, except do it with clearscreen cmd?
+//--------------------------------------------------------------
+void UB_VGA_ClearScreen(void)
+{ 
+  uint16_t xp,yp;
+  uint8_t color = VGA_RAM1[VGA_DISPLAY_Y * (VGA_DISPLAY_X + 1)];
+
+  for(yp=0;yp<VGA_DISPLAY_Y;yp++) {
+    for(xp=0;xp<VGA_DISPLAY_X;xp++) {
+      UB_VGA_SetPixel(xp,yp,color);
+    }
+  }
+}
 
 //--------------------------------------------------------------
 // put one Pixel on the screen with one color
