@@ -138,6 +138,7 @@ int min_int(int val1, int val2);
 void draw_line_low(int x0, int y0, int x1, int y1, uint8_t color);
 void draw_line_high(int x0, int y0, int x1, int y1, uint8_t color);
 void UB_VGA_DrawLine(int x0, int y0, int x1, int y1, uint8_t color);
+void UB_VGA_DrawRect(int x, int y, int width, int height, uint8_t color);
 
 
 //--------------------------------------------------------------

@@ -207,6 +207,14 @@ void UB_VGA_DrawLine(int x0, int y0, int x1, int y1, uint8_t color)
     }
 }
 
+void UB_VGA_DrawRect(int x, int y, int width, int height, uint8_t color)
+{
+	UB_VGA_DrawLine(x, y, x+width, y, color);
+	UB_VGA_DrawLine(x, y, x, y+height, color);
+	UB_VGA_DrawLine(x+width, y, x+width, y+height, color);
+	UB_VGA_DrawLine(x, y+height, x+width, y+height, color);
+}
+
 
 //--------------------------------------------------------------
 // interne Funktionen
