@@ -23,6 +23,7 @@
 
 VGA_t VGA;
 uint8_t VGA_RAM1[(VGA_DISPLAY_X+1)*VGA_DISPLAY_Y];
+uint8_t VGA_last_bg_color = VGA_DEFAULT_COLOR;
 //--------------------------------------------------------------
 // internal Functions
 //--------------------------------------------------------------
@@ -79,21 +80,15 @@ void UB_VGA_FillScreen(uint8_t color)
       UB_VGA_SetPixel(xp,yp,color);
     }
   }
+  VGA_last_bg_color = color;
 }
 
 //--------------------------------------------------------------
-// fill the DMA RAM buffer with one color, except do it with clearscreen cmd?
+// fill the DMA RAM buffer with the previous set background color
 //--------------------------------------------------------------
 void UB_VGA_ClearScreen(void)
 { 
-  uint16_t xp,yp;
-  uint8_t color = VGA_RAM1[VGA_DISPLAY_Y * (VGA_DISPLAY_X + 1)];
-
-  for(yp=0;yp<VGA_DISPLAY_Y;yp++) {
-    for(xp=0;xp<VGA_DISPLAY_X;xp++) {
-      UB_VGA_SetPixel(xp,yp,color);
-    }
-  }
+  UB_VGA_FillScreen(VGA_last_bg_color);
 }
 
 //--------------------------------------------------------------
