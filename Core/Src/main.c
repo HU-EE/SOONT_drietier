@@ -25,7 +25,7 @@ int main(void)
 	UB_VGA_DrawLine(200, 300, 10, 25, VGA_COL_CYAN);
 	UB_VGA_DrawLine(20, 73, 110, 305, VGA_COL_CYAN);
 	UB_VGA_DrawRect(50, 50, 20, 70, VGA_COL_RED);
-	UB_VGA_DrawRect(75, 70, 160, 30, VGA_COL_GREEN);
+	UB_VGA_DrawRect(75, 70, 400, 400, VGA_COL_GREEN);
 
   while(1)
   {
