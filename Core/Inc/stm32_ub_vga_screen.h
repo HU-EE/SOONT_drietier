@@ -29,7 +29,7 @@
 //--------------------------------------------------------------
 #define  VGA_COL_BLACK          	0x00
 #define  VGA_COL_BLUE           	0x03
-#define  VGA_COL_LIGHT_BLUE	    0x13
+#define  VGA_COL_LIGHT_BLUE	    	0x13
 #define  VGA_COL_GREEN          	0x1C
 #define  VGA_COL_LIGHT_GREEN    	0x9E
 #define  VGA_COL_CYAN           	0x1F
@@ -110,7 +110,7 @@ extern uint8_t VGA_RAM1[(VGA_DISPLAY_X+1)*VGA_DISPLAY_Y];
 // 1TIC      = 31,76us
 //--------------------------------------------------------------
 #define  VGA_VSYNC_PERIODE        525
-#define  VGA_VSYNC_IMP  2
+#define  VGA_VSYNC_IMP  			2
 #define  VGA_VSYNC_BILD_START      36
 #define  VGA_VSYNC_BILD_STOP      514   // (16,38ms)
 #define RAM_SIZE		(VGA_DISPLAY_X+1)*VGA_DISPLAY_Y
