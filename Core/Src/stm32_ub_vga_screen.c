@@ -78,11 +78,14 @@ void UB_VGA_Screen_Init(void)
  */
 void UB_VGA_Screen_DrawBitmap(int x, int y, const VGA_Bitmap_t *bmp)
 {
+  // Loop through rows and columns of the bitmap and set pixels on the VGA screen
   for (int row = 0; row < bmp->height; row++)
   {
     for (int col = 0; col < bmp->width; col++)
     {
+      //Get color from bitmap struct data element
       uint8_t color = bmp->data[row * bmp->width + col];
+      //Set pixel on VGA screen, starting from specified (x, y) position
       UB_VGA_SetPixel(x + col, y + row, color);
     }
   }

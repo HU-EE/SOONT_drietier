@@ -128,9 +128,13 @@ extern uint8_t VGA_RAM1[(VGA_DISPLAY_X+1)*VGA_DISPLAY_Y];
 //--------------------------------------------------------------
 #define VGA_GPIO_HINIBBLE  ((uint16_t)0xFF00) // GPIO_Pin_8 to GPIO_Pin_15
 
-//--------------------------------------------------------------
-// Typedef for Bitmap-Structure
-//--------------------------------------------------------------
+/**
+ * @brief Typedef for a bitmap structure
+ * @param width Width of the bitmap in pixels
+ * @param height Height of the bitmap in pixels
+ * @param data Pointer to the bitmap pixel data (array of 8-bit color values)
+ * 
+ */
 typedef struct {
   uint16_t width;
   uint16_t height;
