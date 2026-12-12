@@ -74,12 +74,19 @@ void UB_VGA_Screen_Init(void)
  * @author Bram Laurens
  * @param x X position to draw the bitmap
  * @param y Y position to draw the bitmap
- * @param bitmap Pointer to the VGA_Bitmap_t structure containing the bitmap data
+ * @param bmp Pointer to the VGA_Bitmap_t structure containing the bitmap data
  */
-void UB_VGA_Screen_DrawBitmap(int x, int y, VGA_Bitmap_t *bitmap)
+void UB_VGA_Screen_DrawBitmap(int x, int y, const VGA_Bitmap_t *bmp)
 {
-
-}
+  for (int row = 0; row < bmp->height; row++)
+  {
+    for (int col = 0; col < bmp->width; col++)
+    {
+      uint8_t color = bmp->data[row * bmp->width + col];
+      UB_VGA_SetPixel(x + col, y + row, color);
+    }
+  }
+};
 
 
 //--------------------------------------------------------------
