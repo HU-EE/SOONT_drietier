@@ -66,6 +66,21 @@ void UB_VGA_Screen_Init(void)
   VGA.dma2_cr_reg=DMA2_Stream5->CR;
 }
 
+/*
+ * @brief Function to draw a bitmap on the VGA screen
+ *
+ * This function draws a bitmap at the specified position (x, y) on the VGA screen.
+ *
+ * @author Bram Laurens
+ * @param x X position to draw the bitmap
+ * @param y Y position to draw the bitmap
+ * @param bitmap Pointer to the VGA_Bitmap_t structure containing the bitmap data
+ */
+void UB_VGA_Screen_DrawBitmap(int x, int y, VGA_Bitmap_t *bitmap)
+{
+
+}
+
 
 //--------------------------------------------------------------
 // fill the DMA RAM buffer with one color
