@@ -20,6 +20,7 @@
 // Includes
 //--------------------------------------------------------------
 #include "stm32_ub_vga_screen.h"
+#include "font.h"
 
 VGA_t VGA;
 uint8_t VGA_RAM1[(VGA_DISPLAY_X+1)*VGA_DISPLAY_Y];
@@ -64,6 +65,108 @@ void UB_VGA_Screen_Init(void)
   //-----------------------
   // content of CR-Register read and save
   VGA.dma2_cr_reg=DMA2_Stream5->CR;
+}
+
+/**
+ * @brief Function to check if a pixel is on in the compressed character bitmap
+ *
+ * This function checks if a pixel is on at the specified column in a given row byte.
+ *
+ * @author Bram Laurens
+ * @param row_byte The byte representing the row of the character bitmap
+ * @param col The column to check
+ * @return 1 if the pixel is on, 0 if it is off
+ */
+static int is_charpixel_on(uint8_t row_byte, int col)
+{
+  uint8_t mask = 1 << col;
+  if (row_byte & mask)
+  {
+    return 1; // Pixel is on
+  }
+  else
+  {
+    return 0; // Pixel is off
+  }
+
+}
+
+/**
+ * @brief Function to check if a character pixel is on the screen
+ *
+ * This function checks if a character pixel is within the bounds of the VGA screen.
+ *
+ * @author Bram Laurens
+ * @param x X position of the pixel
+ * @param y Y position of the pixel
+ * @return 1 if the pixel is onscreen, 0 if it is offscreen
+ */
+static int is_charpixel_onscreen(int x, int y)
+{
+  if (x < 0 || x >= VGA_DISPLAY_X || y < 0 || y >= VGA_DISPLAY_Y)
+  {
+    return 0; // Pixel is offscreen
+  }
+  else
+  {
+    return 1; // Pixel is onscreen
+  }
+}
+
+static void draw_char(int x, int y, char character, uint8_t color)
+{
+  if (character < FONT_FIRST_CHAR || character > FONT_LAST_CHAR)
+  {
+    return; // Character is not valid
+  }
+
+  // Calculate the index of the character in the font array (We start at 32, so we need to subtract 32)
+  uint8_t table_row_index = character - FONT_FIRST_CHAR;
+  // Get the pointer to the first byte of the right row in the font array
+  const uint8_t *row_pointer = font8x8[table_row_index];
+
+  for (int row = 0; row < FONT_HEIGHT; row++)
+  {
+    for (int col = 0; col < FONT_WIDTH; col++)
+    {
+      // Calculate exact pixel position on the screen
+      int pixel_x = x + col;
+      int pixel_y = y + row;
+
+      // Check if the pixel is on in the character bitmap and if it is onscreen
+      if(is_charpixel_on(row_pointer[row], col) && is_charpixel_onscreen(pixel_x, pixel_y))
+      {
+        // Set the pixel on the VGA screen
+        UB_VGA_SetPixel(pixel_x, pixel_y, color);
+      }
+
+    }
+  }
+
+}
+
+void UB_VGA_Screen_DrawText(int x, int y, const char *character, uint8_t color)
+{
+  int cursor_x = x;
+  int cursor_y = y;
+
+  // Loop through each character in the string until the terminator is found
+  for (int i = 0; character[i] != '\0'; i++)
+  {
+    // Check if the character is a newline character, then move the cursor to the next line
+    if(character[i] == '\n')
+    {
+      cursor_x = x;
+      cursor_y += FONT_HEIGHT;
+    }
+    else
+    {
+      // Draw the character at the current cursor position
+      draw_char(cursor_x, cursor_y, character[i], color);
+      // Move the cursor to the right for the next character
+      cursor_x += FONT_WIDTH;
+    }
+  }
 }
 
 /*

@@ -155,6 +155,7 @@ void UB_VGA_DrawCircle(int x_center, int y_center, int radius, uint8_t color);
 
 void UB_VGA_DrawRect(int x, int y, int width, int height, uint8_t color);
 void UB_VGA_Screen_DrawBitmap(int x, int y, const VGA_Bitmap_t *bmp);
+void UB_VGA_Screen_DrawText(int x, int y, const char *character, uint8_t color);
 
 
 //--------------------------------------------------------------

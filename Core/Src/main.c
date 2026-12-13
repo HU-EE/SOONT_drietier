@@ -22,6 +22,12 @@ int main(void)
 	UB_VGA_Screen_Init(); // Init VGA-Screen
 
 	UB_VGA_Screen_DrawBitmap(0, 0, &faap); // Draw Bitmap on the screen
+  UB_VGA_Screen_DrawText(208, 0, "WANTED", 0xFF); // Draw Text on the screen
+  UB_VGA_Screen_DrawText(208, 10, "Dead or Alive!", 0xFF); // Draw Text on the screen
+  UB_VGA_Screen_DrawText(208, 50, "Do not \nApproach!", 0xFF); // Draw Text on the screen
+  UB_VGA_Screen_DrawText(208, 70, "Dangerous!", 0xFF); // Draw Text on the screen
+  UB_VGA_Screen_DrawText(208, 90, "Reward", 0xFF); // Draw Text on the screen
+  UB_VGA_Screen_DrawText(208, 100, "$150,000", 0xFF); // Draw Text on the screen
   while(1)
   {
 
