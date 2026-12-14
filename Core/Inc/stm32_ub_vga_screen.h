@@ -133,6 +133,19 @@ extern uint8_t VGA_RAM1[(VGA_DISPLAY_X+1)*VGA_DISPLAY_Y];
 //--------------------------------------------------------------
 #define VGA_GPIO_HINIBBLE  ((uint16_t)0xFF00) // GPIO_Pin_8 to GPIO_Pin_15
 
+/**
+ * @brief Typedef for a bitmap structure
+ * @param width Width of the bitmap in pixels
+ * @param height Height of the bitmap in pixels
+ * @param data Pointer to the bitmap pixel data (array of 8-bit color values)
+ * 
+ */
+typedef struct {
+  uint16_t width;
+  uint16_t height;
+  uint8_t *data;
+} VGA_Bitmap_t;
+
 //--------------------------------------------------------------
 // Global Function call
 //--------------------------------------------------------------
@@ -147,6 +160,8 @@ void UB_VGA_DrawLine(int x0, int y0, int x1, int y1, uint8_t color);
 void UB_VGA_DrawCircle(int x_center, int y_center, int radius, uint8_t color);
 
 void UB_VGA_DrawRect(int x, int y, int width, int height, uint8_t color);
+void UB_VGA_Screen_DrawBitmap(int x, int y, const VGA_Bitmap_t *bmp);
+void UB_VGA_Screen_DrawText(int x, int y, const char *character, uint8_t color);
 
 
 //--------------------------------------------------------------

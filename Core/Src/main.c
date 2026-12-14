@@ -12,6 +12,7 @@
 
 #include "main.h"
 #include "stm32_ub_vga_screen.h"
+#include "bitmaps.h"
 
 
 int main(void)
@@ -20,15 +21,13 @@ int main(void)
 
 	UB_VGA_Screen_Init(); // Init VGA-Screen
 
-	UB_VGA_FillScreen(VGA_COL_WHITE);
-
-	UB_VGA_DrawLine(200, 300, 10, 25, VGA_COL_CYAN);
-	UB_VGA_DrawLine(20, 73, 110, 305, VGA_COL_CYAN);
-	UB_VGA_DrawRect(50, 50, 20, 70, VGA_COL_RED);
-	UB_VGA_DrawRect(75, 70, 400, 400, VGA_COL_GREEN);
-
-	UB_VGA_ClearScreen(); //Scherm naar huidige kleur zetten
-
+	UB_VGA_Screen_DrawBitmap(0, 0, &faap); // Draw Bitmap on the screen
+  UB_VGA_Screen_DrawText(208, 0, "WANTED", 0xFF); // Draw Text on the screen
+  UB_VGA_Screen_DrawText(208, 10, "Dead or Alive!", 0xFF); // Draw Text on the screen
+  UB_VGA_Screen_DrawText(208, 50, "Do not \nApproach!", 0xFF); // Draw Text on the screen
+  UB_VGA_Screen_DrawText(208, 70, "Dangerous!", 0xFF); // Draw Text on the screen
+  UB_VGA_Screen_DrawText(208, 90, "Reward", 0xFF); // Draw Text on the screen
+  UB_VGA_Screen_DrawText(208, 100, "$150,000", 0xFF); // Draw Text on the screen
   while(1)
   {
 
