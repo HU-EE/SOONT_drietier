@@ -27,16 +27,21 @@
 // Green (3bit) -> Bit4-Bit2
 // Blue  (2bit) -> Bit1-Bit0
 //--------------------------------------------------------------
-#define  VGA_COL_BLACK          0x00
-#define  VGA_COL_BLUE           0x03
-#define  VGA_COL_GREEN          0x1C
-#define  VGA_COL_RED            0xE0
-#define  VGA_COL_WHITE          0xFF
-
-#define  VGA_COL_CYAN           0x1F
-#define  VGA_COL_MAGENTA        0xE3
-#define  VGA_COL_YELLOW         0xFC
-
+#define  VGA_COL_BLACK          	0x00
+#define  VGA_COL_BLUE           	0x03
+#define  VGA_COL_LIGHT_BLUE	    	0x13
+#define  VGA_COL_GREEN          	0x1C
+#define  VGA_COL_LIGHT_GREEN    	0x9E
+#define  VGA_COL_CYAN           	0x1F
+#define  VGA_COL_LIGHT_CYAN     	0x9F
+#define  VGA_COL_RED            	0xE0
+#define  VGA_COL_LIGHT_RED      	0xF2
+#define  VGA_COL_MAGENTA        	0xE3
+#define  VGA_COL_LIGHT_MAGENTA  	0xF3
+#define  VGA_COL_BROWN          	0x88
+#define  VGA_COL_YELLOW         	0xFC
+#define  VGA_COL_GRAY           	0x92
+#define  VGA_COL_WHITE          	0xFF
 
 
 //--------------------------------------------------------------
@@ -44,7 +49,7 @@
 //--------------------------------------------------------------
 #define VGA_DISPLAY_X   320
 #define VGA_DISPLAY_Y   240
-
+#define VGA_DEFAULT_COLOR		VGA_COL_WHITE
 
 
 //--------------------------------------------------------------
@@ -105,7 +110,7 @@ extern uint8_t VGA_RAM1[(VGA_DISPLAY_X+1)*VGA_DISPLAY_Y];
 // 1TIC      = 31,76us
 //--------------------------------------------------------------
 #define  VGA_VSYNC_PERIODE        525
-#define  VGA_VSYNC_IMP  2
+#define  VGA_VSYNC_IMP  			2
 #define  VGA_VSYNC_BILD_START      36
 #define  VGA_VSYNC_BILD_STOP      514   // (16,38ms)
 #define RAM_SIZE		(VGA_DISPLAY_X+1)*VGA_DISPLAY_Y
@@ -146,6 +151,7 @@ typedef struct {
 //--------------------------------------------------------------
 void UB_VGA_Screen_Init(void);
 void UB_VGA_FillScreen(uint8_t color);
+void UB_VGA_ClearScreen(void);
 void UB_VGA_SetPixel(uint16_t xp, uint16_t yp, uint8_t color);
 int min_int(int val1, int val2);
 void draw_line_low(int x0, int y0, int x1, int y1, uint8_t color);

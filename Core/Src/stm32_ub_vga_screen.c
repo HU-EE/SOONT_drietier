@@ -24,6 +24,7 @@
 
 VGA_t VGA;
 uint8_t VGA_RAM1[(VGA_DISPLAY_X+1)*VGA_DISPLAY_Y];
+uint8_t VGA_last_bg_color = VGA_DEFAULT_COLOR;
 //--------------------------------------------------------------
 // internal Functions
 //--------------------------------------------------------------
@@ -201,14 +202,22 @@ void UB_VGA_Screen_DrawBitmap(int x, int y, const VGA_Bitmap_t *bmp)
 void UB_VGA_FillScreen(uint8_t color)
 {
   uint16_t xp,yp;
-
+  
   for(yp=0;yp<VGA_DISPLAY_Y;yp++) {
     for(xp=0;xp<VGA_DISPLAY_X;xp++) {
       UB_VGA_SetPixel(xp,yp,color);
     }
   }
+  VGA_last_bg_color = color;
 }
 
+//--------------------------------------------------------------
+// fill the DMA RAM buffer with the previous set background color
+//--------------------------------------------------------------
+void UB_VGA_ClearScreen(void)
+{ 
+  UB_VGA_FillScreen(VGA_last_bg_color);
+}
 
 //--------------------------------------------------------------
 // put one Pixel on the screen with one color
@@ -216,8 +225,8 @@ void UB_VGA_FillScreen(uint8_t color)
 //--------------------------------------------------------------
 void UB_VGA_SetPixel(uint16_t xp, uint16_t yp, uint8_t color)
 {
-  if(xp>=VGA_DISPLAY_X) xp=0;
-  if(yp>=VGA_DISPLAY_Y) yp=0;
+  if(xp>=VGA_DISPLAY_X) return;
+  if(yp>=VGA_DISPLAY_Y) return;
 
   // Write pixel to ram
   VGA_RAM1[(yp*(VGA_DISPLAY_X+1))+xp]=color;
