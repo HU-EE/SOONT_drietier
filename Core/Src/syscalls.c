@@ -4,7 +4,7 @@
  *  Created on: 15 Dec 2026
  *      Author: fmeij
  *
- *  These functions are defined to remove linker errors. The functions are currently not in use and throw linker errors since they
+ *  These functions are defined to remove linker errors. The functions are currently not in use.
  */
 
 #include <errno.h>
